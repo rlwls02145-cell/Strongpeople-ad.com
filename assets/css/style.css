@@ -341,6 +341,7 @@ ul {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  margin-left: auto;
   font-size: 10px;
   letter-spacing: 0.3em;
   text-transform: uppercase;
