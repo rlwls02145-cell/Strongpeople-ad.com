@@ -34,6 +34,7 @@ html {
 
 body {
   margin: 0;
+  font-variant-numeric: lining-nums;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
@@ -77,6 +78,23 @@ ul {
 ::selection {
   background: var(--ink);
   color: var(--paper);
+}
+
+/* Serif display figures read as lining, never old-style */
+.hero__title,
+.statement__label .num,
+.fact .fact__num,
+.chapter__no,
+.index__head h2,
+.clients__head h2,
+.index__row .price,
+.contact__title,
+.doc__head h1,
+.notfound__num,
+.notfound__num,
+.site-foot .wordmark {
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1, "onum" 0;
 }
 
 .wrap {
@@ -207,7 +225,21 @@ ul {
 }
 
 .site-head.is-solid .nav-cta:hover {
+  background: var(--ink);
   color: var(--paper);
+}
+
+.site-head.is-dark {
+  background: transparent;
+  color: var(--paper);
+  border-bottom-color: rgba(244, 242, 238, 0.12);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.site-head.is-dark .nav-cta:hover {
+  background: var(--paper);
+  color: var(--ink);
 }
 
 /* --------------------------------------------------------------------------
@@ -292,7 +324,7 @@ ul {
   font-family: var(--serif-kr);
   font-weight: 300;
   font-size: clamp(15px, 1.45vw, 20px);
-  line-height: 1.85;
+  line-height: 1.75;
   color: rgba(244, 242, 238, 0.8);
   max-width: 40ch;
   margin-bottom: clamp(26px, 4vh, 44px);
@@ -446,10 +478,10 @@ ul {
   margin-bottom: 12px;
 }
 
-.fact .fact__num sup {
-  font-size: 0.42em;
-  vertical-align: super;
-  letter-spacing: 0.04em;
+.fact .fact__num .unit {
+  font-size: 0.44em;
+  letter-spacing: 0.01em;
+  margin-left: 0.06em;
 }
 
 .fact .fact__label {
@@ -504,7 +536,7 @@ ul {
 }
 
 .chapter__media {
-  grid-column: 1 / span 7;
+  grid-column: 1 / span 6;
   overflow: hidden;
   background: var(--paper-deep);
 }
@@ -522,12 +554,12 @@ ul {
 }
 
 .chapter__body {
-  grid-column: 9 / span 4;
+  grid-column: 8 / span 4;
   align-self: center;
 }
 
 .chapter--rev .chapter__media {
-  grid-column: 6 / span 7;
+  grid-column: 7 / span 6;
   order: 2;
 }
 

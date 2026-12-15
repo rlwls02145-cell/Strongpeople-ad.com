@@ -4,13 +4,25 @@
   var head = document.getElementById("siteHead");
   var hero = document.querySelector(".hero");
   var video = document.querySelector(".hero__media video");
+  var darkSections = document.querySelectorAll(".index, .contact");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* Header: solid once the hero is behind us */
+  /* Header: solid once the hero is behind us; transparent again over dark sections */
   function onScroll() {
     if (!head) return;
     var threshold = hero ? hero.offsetHeight - 90 : 120;
-    head.classList.toggle("is-solid", window.scrollY > threshold);
+    var scrolled = window.scrollY > threshold;
+    head.classList.toggle("is-solid", scrolled);
+
+    var overDark = false;
+    for (var i = 0; i < darkSections.length; i++) {
+      var r = darkSections[i].getBoundingClientRect();
+      if (r.top <= 37 && r.bottom >= 37) {
+        overDark = true;
+        break;
+      }
+    }
+    head.classList.toggle("is-dark", overDark);
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll, { passive: true });
