@@ -414,6 +414,10 @@ ul {
   padding: clamp(72px, 12vh, 156px) 0;
 }
 
+section[id] {
+  scroll-margin-top: 74px;
+}
+
 .statement__grid {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
