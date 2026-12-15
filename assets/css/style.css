@@ -479,9 +479,9 @@ ul {
 }
 
 .fact .fact__num .unit {
-  font-size: 0.44em;
-  letter-spacing: 0.01em;
-  margin-left: 0.06em;
+  font-size: 0.32em;
+  letter-spacing: 0.02em;
+  margin-left: 0.1em;
 }
 
 .fact .fact__label {
@@ -570,12 +570,13 @@ ul {
 
 .chapter__no {
   display: block;
-  font-family: var(--serif-en);
-  font-weight: 300;
-  font-size: clamp(54px, 6.4vw, 104px);
-  line-height: 0.9;
+  font-family: var(--sans);
+  font-weight: 200;
+  font-size: clamp(44px, 5vw, 82px);
+  line-height: 1;
+  letter-spacing: 0.06em;
   color: #d8d3c9;
-  margin-bottom: clamp(10px, 2vh, 20px);
+  margin-bottom: clamp(12px, 2vh, 22px);
 }
 
 .chapter__body .eyebrow {
