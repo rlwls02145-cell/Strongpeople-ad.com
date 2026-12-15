@@ -970,7 +970,7 @@ section[id] {
 }
 
 .doc__body main {
-  grid-column: 4 / span 7;
+  grid-column: 4 / span 8;
   font-size: 14px;
   line-height: 1.95;
   color: var(--grey-dark);
