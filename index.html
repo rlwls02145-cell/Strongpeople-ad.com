@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@200;300;400&display=swap" rel="stylesheet">
 <link rel="preload" href="assets/media/ch1-quiet-fever-1600.webp" as="image" type="image/webp" media="(min-width: 720px)">
-<link rel="stylesheet" href="assets/css/lookbook.css?v=20261216b">
+<link rel="stylesheet" href="assets/css/lookbook.css?v=20261216c">
 
 <!-- gtag stub: prevents GTM Ads conversion tags from throwing before gtag loads -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}</script>
@@ -233,187 +233,115 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <p class="lb-count" aria-hidden="true"><span id="lbNow">01</span><i>/</i>05</p>
 
 <!-- =========================================================
-     OVERLAY · CAMPAIGN
+     OVERLAY · CAMPAIGN (split magazine)
      ========================================================= -->
-<div class="ov" id="ov-campaign" data-overlay="campaign" role="dialog" aria-modal="true" aria-labelledby="ovCampaignTitle" hidden>
+<div class="ov ov--split" id="ov-campaign" data-overlay="campaign" role="dialog" aria-modal="true" aria-label="CAMPAIGN" hidden>
+  <div class="ov__top ov__top--over">
+    <p class="ov__eyebrow">CAMPAIGN</p>
+    <button type="button" class="ov__close" data-close>닫기 <span aria-hidden="true">×</span></button>
+  </div>
+
   <div class="ov__scroll">
-    <div class="ov__top">
-      <p class="ov__eyebrow">CAMPAIGN</p>
-      <button type="button" class="ov__close" data-close>닫기 <span aria-hidden="true">×</span></button>
-    </div>
+    <div class="split">
 
-    <header class="ov__head">
-      <h2 class="ov__title" id="ovCampaignTitle">다섯 개의 장,<br>다섯 개의 채널.</h2>
-      <p class="ov__lede">장을 누르면 그 채널의 제안서로 이어집니다. 수치는 2026년 12월 기준입니다.</p>
-    </header>
+      <div class="split__media" aria-hidden="true">
+        <picture class="split__pic is-active" data-camp-pic="1">
+          <source type="image/webp" srcset="assets/media/ch1-quiet-fever-900.webp 900w, assets/media/ch1-quiet-fever-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw">
+          <img src="assets/media/ch1-quiet-fever-1600.jpg" alt="" width="1672" height="941" loading="lazy" decoding="async">
+        </picture>
+        <picture class="split__pic" data-camp-pic="2">
+          <source type="image/webp" srcset="assets/media/ch2-aftertaste-900.webp 900w, assets/media/ch2-aftertaste-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw">
+          <img src="assets/media/ch2-aftertaste-1600.jpg" alt="" width="1672" height="941" loading="lazy" decoding="async">
+        </picture>
+        <picture class="split__pic" data-camp-pic="3">
+          <source type="image/webp" srcset="assets/media/ch3-first-ripple-900.webp 900w, assets/media/ch3-first-ripple-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw">
+          <img src="assets/media/ch3-first-ripple-1600.jpg" alt="" width="1672" height="941" loading="lazy" decoding="async">
+        </picture>
+        <picture class="split__pic" data-camp-pic="4">
+          <source type="image/webp" srcset="assets/media/ch4-flashpoint-900.webp 900w, assets/media/ch4-flashpoint-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw">
+          <img src="assets/media/ch4-flashpoint-1600.jpg" alt="" width="1672" height="941" loading="lazy" decoding="async">
+        </picture>
+        <picture class="split__pic" data-camp-pic="5">
+          <source type="image/webp" srcset="assets/media/ch5-trace-900.webp 900w, assets/media/ch5-trace-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw">
+          <img src="assets/media/ch5-trace-1600.jpg" alt="" width="1672" height="941" loading="lazy" decoding="async">
+        </picture>
+        <div class="split__shade"></div>
+      </div>
 
-    <div class="camp-list">
-
-      <article class="camp" id="camp-1">
-        <span class="camp__no">01</span>
-        <div class="camp__main">
-          <p class="camp__tag">CAFE · VIRAL</p>
-          <h3 class="camp__name">QUIET FEVER</h3>
-          <p class="camp__ko">카페 바이럴</p>
-          <p class="camp__copy">시끄러운 광고보다, 조용히 번지는 편.</p>
-        </div>
-        <div class="camp__aside">
-          <p class="camp__stat"><strong>408</strong><span>건</span></p>
-          <div class="camp__links">
-            <a href="https://proposal.strongpeople-ad.com/index.html?client=1" target="_blank" rel="noopener">카페 바이럴 안내 <span aria-hidden="true">↗</span></a>
-            <a href="https://proposal.strongpeople-ad.com/cafe.html?client=1" target="_blank" rel="noopener">제안서 보기 <span aria-hidden="true">↗</span></a>
+      <div class="split__body">
+        <div class="split__content">
+          <p class="split__index" id="campIndex">01 / CAFE · VIRAL</p>
+          <h2 class="split__title" id="campTitle">QUIET FEVER</h2>
+          <p class="split__ko" id="campKo">카페 바이럴</p>
+          <p class="split__desc" id="campDesc">네이버 카페 3,081곳 중 업종에 맞는 제휴 카페에 후기를 배포합니다.<br>원고·사진을 컨펌받고 발행하며, 24시간 내 삭제 건은 1회 무상 재진행합니다.</p>
+          <div class="split__actions" id="campLinks">
+            <a class="split__link split__link--primary" href="https://proposal.strongpeople-ad.com/index.html?client=1" target="_blank" rel="noopener">카페 바이럴 안내 <span aria-hidden="true">↗</span></a>
+            <a class="split__link" href="https://proposal.strongpeople-ad.com/cafe.html?client=1" target="_blank" rel="noopener">카페 총정리 <span aria-hidden="true">↗</span></a>
+            <a class="split__link" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">상담 신청서 <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-      </article>
 
-      <article class="camp" id="camp-2">
-        <span class="camp__no">02</span>
-        <div class="camp__main">
-          <p class="camp__tag">THREADS · SEEDING</p>
-          <h3 class="camp__name">AFTERTASTE</h3>
-          <p class="camp__ko">스레드 시딩</p>
-          <p class="camp__copy">스쳐 간 배너는 잊혀도, 겪어본 말은 남습니다.</p>
-        </div>
-        <div class="camp__aside">
-          <p class="camp__stat"><strong>44</strong><span>건</span></p>
-          <div class="camp__links">
-            <a href="https://proposal.strongpeople-ad.com/sns-products.html?client=1" target="_blank" rel="noopener">제안서 보기 <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </article>
-
-      <article class="camp" id="camp-3">
-        <span class="camp__no">03</span>
-        <div class="camp__main">
-          <p class="camp__tag">INSTAGRAM · REELS</p>
-          <h3 class="camp__name">FIRST RIPPLE</h3>
-          <p class="camp__ko">인스타그램 · 릴스</p>
-          <p class="camp__copy">판이 움직이는 데는 첫 마디 하나면 됩니다.</p>
-        </div>
-        <div class="camp__aside">
-          <p class="camp__stat"><strong>16</strong><span>건</span></p>
-          <div class="camp__links">
-            <a href="https://proposal.strongpeople-ad.com/sns-products.html?client=1" target="_blank" rel="noopener">제안서 보기 <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </article>
-
-      <article class="camp" id="camp-4">
-        <span class="camp__no">04</span>
-        <div class="camp__main">
-          <p class="camp__tag">HOT DEAL · VIRAL</p>
-          <h3 class="camp__name">FLASHPOINT</h3>
-          <p class="camp__ko">핫딜</p>
-          <p class="camp__copy">한 번 불이 붙으면, 설명은 필요 없습니다.</p>
-        </div>
-        <div class="camp__aside">
-          <p class="camp__stat"><strong>315</strong><span>건</span></p>
-          <div class="camp__links">
-            <a href="https://proposal.strongpeople-ad.com/proposal.html?type=2&amp;client=1" target="_blank" rel="noopener">제안서 보기 <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </article>
-
-      <article class="camp" id="camp-5">
-        <span class="camp__no">05</span>
-        <div class="camp__main">
-          <p class="camp__tag">PRESS · PR</p>
-          <h3 class="camp__name">TRACE</h3>
-          <p class="camp__ko">언론 PR</p>
-          <p class="camp__copy">결국 찾아보게 되는 건 남들이 써본 기록.</p>
-        </div>
-        <div class="camp__aside">
-          <p class="camp__stat"><strong>21</strong><span>건</span></p>
-          <div class="camp__links">
-            <a href="https://proposal.strongpeople-ad.com/press.html?client=1" target="_blank" rel="noopener">제안서 보기 <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </article>
+        <nav class="split__nav" aria-label="챕터 전환">
+          <button type="button" class="split__step" data-camp-step="-1">← PREV</button>
+          <span class="split__count"><span id="campNow">01</span> / 05</span>
+          <button type="button" class="split__step" data-camp-step="1">NEXT →</button>
+        </nav>
+      </div>
 
     </div>
-
-    <div class="ov__more">
-      <a class="line-link" href="https://proposal.strongpeople-ad.com/references.html?client=1" target="_blank" rel="noopener">전체 레퍼런스 849건+ 보기 <span aria-hidden="true">↗</span></a>
-      <a class="line-link" href="https://proposal.strongpeople-ad.com/products.html?client=1" target="_blank" rel="noopener">전체 상품 안내 <span aria-hidden="true">↗</span></a>
-    </div>
-
-    <footer class="ov__foot">
-      <span>© 2026 STRONG PEOPLE</span>
-      <span>주식회사 강한사람들</span>
-      <a href="pages/privacy.html">개인정보처리방침</a>
-      <a href="pages/terms.html">이용약관</a>
-    </footer>
   </div>
 </div>
 
 <!-- =========================================================
-     OVERLAY · ARCHIVE
+     OVERLAY · ARCHIVE (minimal index grid)
      ========================================================= -->
 <div class="ov" id="ov-archive" data-overlay="archive" role="dialog" aria-modal="true" aria-labelledby="ovArchiveTitle" hidden>
   <div class="ov__scroll">
     <div class="ov__top">
-      <p class="ov__eyebrow">ARCHIVE</p>
+      <h2 class="ov__eyebrow" id="ovArchiveTitle">ARCHIVE</h2>
       <button type="button" class="ov__close" data-close>닫기 <span aria-hidden="true">×</span></button>
     </div>
 
-    <header class="ov__head">
-      <h2 class="ov__title" id="ovArchiveTitle">쓰인 기록.</h2>
-      <p class="ov__lede">채널에 남은 게시물과 제휴 채널 현황입니다. 수치는 2026년 12월 기준입니다.</p>
+    <header class="arch-head">
+      <div>
+        <p class="arch-head__label">누적 레퍼런스</p>
+        <p class="arch-head__total">849<span aria-hidden="true">+</span></p>
+      </div>
+      <p class="arch-head__note">2026년 12월 기준</p>
     </header>
 
-    <div class="arch-total">
-      <p class="arch-total__label">누적 레퍼런스</p>
-      <p class="arch-total__num">849<span>건+</span></p>
+    <div class="arch-grid">
+      <a class="arch-card" href="https://proposal.strongpeople-ad.com/references.html?tab=cafe&amp;client=1" target="_blank" rel="noopener">
+        <span class="arch-card__top"><span class="arch-card__no">01</span><span class="arch-card__go" aria-hidden="true">↗</span></span>
+        <span class="arch-card__num">408<small>건</small></span>
+        <span class="arch-card__meta"><span class="arch-card__name">카페 바이럴</span><span class="arch-card__en">CAFE · VIRAL</span></span>
+      </a>
+      <a class="arch-card" href="https://proposal.strongpeople-ad.com/references.html?tab=hotdeal&amp;client=1" target="_blank" rel="noopener">
+        <span class="arch-card__top"><span class="arch-card__no">02</span><span class="arch-card__go" aria-hidden="true">↗</span></span>
+        <span class="arch-card__num">315<small>건</small></span>
+        <span class="arch-card__meta"><span class="arch-card__name">핫딜</span><span class="arch-card__en">HOT DEAL</span></span>
+      </a>
+      <a class="arch-card" href="https://proposal.strongpeople-ad.com/references.html?tab=blog&amp;client=1" target="_blank" rel="noopener">
+        <span class="arch-card__top"><span class="arch-card__no">03</span><span class="arch-card__go" aria-hidden="true">↗</span></span>
+        <span class="arch-card__num">62<small>건</small></span>
+        <span class="arch-card__meta"><span class="arch-card__name">블로그</span><span class="arch-card__en">BLOG</span></span>
+      </a>
+      <a class="arch-card" href="https://proposal.strongpeople-ad.com/references.html?tab=thread&amp;client=1" target="_blank" rel="noopener">
+        <span class="arch-card__top"><span class="arch-card__no">04</span><span class="arch-card__go" aria-hidden="true">↗</span></span>
+        <span class="arch-card__num">44<small>건</small></span>
+        <span class="arch-card__meta"><span class="arch-card__name">스레드</span><span class="arch-card__en">THREADS</span></span>
+      </a>
+      <a class="arch-card" href="https://proposal.strongpeople-ad.com/references.html?tab=press&amp;client=1" target="_blank" rel="noopener">
+        <span class="arch-card__top"><span class="arch-card__no">05</span><span class="arch-card__go" aria-hidden="true">↗</span></span>
+        <span class="arch-card__num">21<small>건</small></span>
+        <span class="arch-card__meta"><span class="arch-card__name">언론 PR</span><span class="arch-card__en">PRESS</span></span>
+      </a>
+      <a class="arch-card" href="https://proposal.strongpeople-ad.com/references.html?tab=insta&amp;client=1" target="_blank" rel="noopener">
+        <span class="arch-card__top"><span class="arch-card__no">06</span><span class="arch-card__go" aria-hidden="true">↗</span></span>
+        <span class="arch-card__num">16<small>건</small></span>
+        <span class="arch-card__meta"><span class="arch-card__name">인스타그램</span><span class="arch-card__en">INSTAGRAM</span></span>
+      </a>
     </div>
-
-    <ul class="arch-list" aria-label="채널별 레퍼런스">
-      <li>
-        <span class="arch-list__no">01</span>
-        <span class="arch-list__name">카페 바이럴</span>
-        <span class="arch-list__en">CAFE · VIRAL</span>
-        <span class="arch-list__num">408<small>건</small></span>
-      </li>
-      <li>
-        <span class="arch-list__no">02</span>
-        <span class="arch-list__name">핫딜</span>
-        <span class="arch-list__en">HOT DEAL</span>
-        <span class="arch-list__num">315<small>건</small></span>
-      </li>
-      <li>
-        <span class="arch-list__no">03</span>
-        <span class="arch-list__name">블로그</span>
-        <span class="arch-list__en">BLOG</span>
-        <span class="arch-list__num">62<small>건</small></span>
-      </li>
-      <li>
-        <span class="arch-list__no">04</span>
-        <span class="arch-list__name">스레드</span>
-        <span class="arch-list__en">THREADS</span>
-        <span class="arch-list__num">44<small>건</small></span>
-      </li>
-      <li>
-        <span class="arch-list__no">05</span>
-        <span class="arch-list__name">언론 PR</span>
-        <span class="arch-list__en">PRESS</span>
-        <span class="arch-list__num">21<small>건</small></span>
-      </li>
-      <li>
-        <span class="arch-list__no">06</span>
-        <span class="arch-list__name">인스타그램</span>
-        <span class="arch-list__en">INSTAGRAM</span>
-        <span class="arch-list__num">16<small>건</small></span>
-      </li>
-    </ul>
-
-    <section class="arch-infra" aria-label="채널 현황">
-      <h3 class="ov__sub">CHANNEL</h3>
-      <div class="stat-grid">
-        <div class="stat"><p class="stat__num">3,081<span>곳</span></p><p class="stat__label">제휴 카페</p></div>
-        <div class="stat"><p class="stat__num">169<span>곳</span></p><p class="stat__label">핵심 채널</p></div>
-        <div class="stat"><p class="stat__num">261<span>곳</span></p><p class="stat__label">언론사</p></div>
-        <div class="stat"><p class="stat__num">164<span>계정</span></p><p class="stat__label">SNS</p></div>
-      </div>
-    </section>
 
     <div class="ov__more">
       <a class="line-link" href="https://proposal.strongpeople-ad.com/references.html?client=1" target="_blank" rel="noopener">전체 레퍼런스 보기 <span aria-hidden="true">↗</span></a>
@@ -528,6 +456,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </div>
 </div>
 
-<script src="assets/js/lookbook.js?v=20261216a" defer></script>
+<script src="assets/js/lookbook.js?v=20261216b" defer></script>
 </body>
 </html>
