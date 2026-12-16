@@ -985,6 +985,19 @@ ul {
     transform: none;
   }
 
+  /* portrait crop: keep each chapter's subject in frame */
+  #ch1 .chapter__bg img {
+    object-position: 72% 50%;
+  }
+
+  #ch2 .chapter__bg img {
+    object-position: 30% 50%;
+  }
+
+  #ch5 .chapter__bg img {
+    object-position: 32% 50%;
+  }
+
   .chapter__no {
     display: none;
   }
