@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>STRONG PEOPLE — 1·2막 미리보기</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#05080a">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #05080a;
+    --fg: #f4f7f9;
+    --muted: rgba(244, 247, 249, 0.68);
+    --cyan: #5ce6ff;
+    --cyan-soft: rgba(92, 230, 255, 0.16);
+    --line: rgba(255, 255, 255, 0.14);
+    --glass: rgba(7, 13, 17, 0.62);
+    --safe-b: env(safe-area-inset-bottom, 0px);
+    --safe-t: env(safe-area-inset-top, 0px);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  .scroller {
+    height: 100dvh;
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Top minimal bar */
+  .topbar {
+    position: fixed;
+    top: calc(14px + var(--safe-t));
+    left: 16px;
+    right: 16px;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .brand {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--line);
+    text-decoration: none;
+    color: var(--fg);
+  }
+  .brand-word {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    white-space: nowrap;
+  }
+  .brand-pill {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--cyan);
+    padding-left: 10px;
+    border-left: 1px solid var(--line);
+    white-space: nowrap;
+  }
+
+  .top-actions {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ghost-btn {
+    appearance: none;
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--line);
+    color: var(--fg);
+    border-radius: 999px;
+    padding: 8px 13px;
+    font-size: 11.5px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color .2s, background .2s, color .2s;
+    white-space: nowrap;
+  }
+  .ghost-btn:hover { border-color: rgba(92, 230, 255, 0.55); }
+  .ghost-btn.active {
+    border-color: rgba(92, 230, 255, 0.7);
+    background: rgba(14, 38, 46, 0.78);
+    color: var(--cyan);
+  }
+
+  /* Right side chapter dots */
+  .dots {
+    position: fixed;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 35;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.28);
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    transition: transform .25s, background .25s, box-shadow .25s;
+  }
+  .dot.active {
+    background: var(--cyan);
+    transform: scale(1.4);
+    box-shadow: 0 0 12px rgba(92, 230, 255, 0.8);
+  }
+
+  /* Fixed bottom-right CTA */
+  .cta-float {
+    position: fixed;
+    right: 16px;
+    bottom: calc(18px + var(--safe-b));
+    z-index: 40;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border-radius: 999px;
+    background: #f4f7f9;
+    color: #05080a;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    transition: transform .18s ease, background .18s ease;
+  }
+  .cta-float:hover { transform: translateY(-2px); background: var(--cyan); }
+
+  /* Full-bleed Act sections */
+  .act {
+    position: relative;
+    height: 100dvh;
+    width: 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    overflow: hidden;
+    background: #05080a;
+  }
+  .act-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    background: #05080a;
+  }
+  /* subtle bottom vignette so Korean subtitles stay razor legible */
+  .act::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(5, 8, 10, 0.42) 0%, rgba(5, 8, 10, 0) 24%),
+      linear-gradient(0deg, rgba(5, 8, 10, 0.82) 0%, rgba(5, 8, 10, 0.36) 24%, rgba(5, 8, 10, 0) 52%);
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  /* HUD Layer */
+  .hud {
+    position: absolute;
+    inset: 0;
+    z-index: 12;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: calc(74px + var(--safe-t)) 20px calc(24px + var(--safe-b));
+  }
+
+  /* Stage 1: Enemy / chapter tag */
+  .target-tag {
+    align-self: flex-start;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 11px 16px;
+    border-radius: 12px;
+    background: rgba(7, 13, 17, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(92, 230, 255, 0.32);
+    border-left: 3px solid var(--cyan);
+    max-width: min(360px, 84vw);
+    opacity: 0;
+    transform: translateX(-14px);
+    transition: opacity .38s ease, transform .38s cubic-bezier(.22, 1, .36, 1);
+  }
+  .target-tag.show {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .target-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--fg);
+  }
+  .pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 10px var(--cyan);
+    animation: pulse 1.6s infinite;
+    flex-shrink: 0;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.8); }
+  }
+  .target-sub {
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    color: var(--cyan);
+    text-transform: uppercase;
+  }
+
+  /* Stage 2: Lower-left subtitle */
+  .sub-wrap {
+    max-width: min(640px, 72vw);
+    margin-bottom: 6px;
+  }
+  .act1-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    color: var(--cyan);
+    margin-bottom: 8px;
+  }
+  .sub-line {
+    font-size: clamp(22px, 4.6vw, 44px);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    color: #fff;
+    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.72);
+    word-break: keep-all;
+  }
+  .sub-desc {
+    margin-top: 10px;
+    font-size: clamp(13px, 1.5vw, 16px);
+    font-weight: 400;
+    line-height: 1.5;
+    color: rgba(244, 247, 249, 0.84);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+    word-break: keep-all;
+  }
+
+  /* Timed reveal for Act 2 impact line */
+  .timed-line {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .35s ease, transform .42s cubic-bezier(.2, .9, .2, 1);
+  }
+  .timed-line.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .hud-controls {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+  .mini-btn {
+    appearance: none;
+    background: rgba(7, 13, 17, 0.68);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--line);
+    color: var(--fg);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-size: 11.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+  }
+  .mini-btn:hover { border-color: var(--cyan); }
+  .draft-note {
+    font-size: 11px;
+    color: rgba(244, 247, 249, 0.56);
+    padding: 4px 2px;
+  }
+
+  /* Thin progress bar at bottom edge */
+  .progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.12);
+    z-index: 20;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--cyan), #a4f5ff);
+    transition: width .08s linear;
+  }
+
+  /* Scroll cue on Act 1 */
+  .scroll-cue {
+    pointer-events: auto;
+    position: absolute;
+    left: 50%;
+    bottom: calc(18px + var(--safe-b));
+    transform: translateX(-50%);
+    z-index: 15;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(7, 13, 17, 0.6);
+    border: 1px solid var(--line);
+    color: var(--fg);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 11.5px;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    animation: bob 2.2s ease-in-out infinite;
+  }
+  @keyframes bob {
+    0%, 100% { transform: translate(-50%, 0); }
+    50% { transform: translate(-50%, 5px); }
+  }
+
+  /* Section 3: Next acts roadmap */
+  .roadmap {
+    min-height: 100dvh;
+    height: auto;
+    background: radial-gradient(circle at 50% 0%, #0b1c22 0%, #05080a 58%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: calc(84px + var(--safe-t)) 20px calc(100px + var(--safe-b));
+  }
+  .roadmap::after { display: none; }
+  .roadmap-inner {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  .roadmap-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    color: var(--cyan);
+    margin-bottom: 10px;
+  }
+  .roadmap-title {
+    font-size: clamp(22px, 4vw, 36px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+    word-break: keep-all;
+  }
+  .roadmap-sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 24px;
+    line-height: 1.55;
+    word-break: keep-all;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .card img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.88);
+  }
+  .card-body {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .card-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--cyan);
+    letter-spacing: 0.06em;
+  }
+  .card-copy {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--fg);
+    word-break: keep-all;
+  }
+  .card-meta {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 780px) {
+    .cards { grid-template-columns: 1fr; }
+    .sub-wrap { max-width: calc(100vw - 44px); }
+    .scroll-cue { display: none; }
+    .brand-pill { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scroller { scroll-behavior: auto; }
+    .pulse-dot, .scroll-cue { animation: none; }
+    .target-tag, .timed-line { opacity: 1 !important; transform: none !important; transition: none; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#act1" aria-label="STRONG PEOPLE 1·2막 미리보기">
+      <span class="brand-word">STRONG PEOPLE</span>
+      <span class="brand-pill">PREVIEW · ACT 01–02</span>
+    </a>
+    <div class="top-actions">
+      <button type="button" class="ghost-btn active" id="autoBtn" aria-pressed="true">자동 이어보기 ON</button>
+      <a class="ghost-btn" href="#act3">건너뛰기</a>
+    </div>
+  </header>
+
+  <nav class="dots" aria-label="챕터 이동">
+    <button type="button" class="dot active" data-target="act1" aria-label="1막 오프닝"></button>
+    <button type="button" class="dot" data-target="act2" aria-label="2막 복붙 스팸 봇"></button>
+    <button type="button" class="dot" data-target="act3" aria-label="3~5막 예정"></button>
+  </nav>
+
+  <a class="cta-float" href="https://tally.so/r/GezMLZ" target="_blank" rel="noopener">상담 문의 →</a>
+
+  <main class="scroller" id="scroller">
+    <!-- ACT 01: Opening Hero -->
+    <section class="act" id="act1" data-act="1">
+      <video
+        class="act-video"
+        id="v1"
+        src="assets/video/act1_web.mp4"
+        poster="assets/img/act1_poster.jpg"
+        autoplay
+        muted
+        playsinline
+        preload="auto"
+      ></video>
+
+      <div class="hud">
+        <div class="target-tag show">
+          <div class="target-head"><span class="pulse-dot"></span>ACT 01 · OPENING</div>
+          <div class="target-sub">STRONG PEOPLE · CAMPAIGN FILM</div>
+        </div>
+
+        <div class="sub-wrap">
+          <div class="act1-eyebrow">보이지 않는 싸움이 시작됩니다</div>
+          <div class="sub-desc">아래로 내리거나 끝까지 보면 2막 전투로 바로 이어집니다.</div>
+          <div class="hud-controls">
+            <button type="button" class="mini-btn" id="jumpAct2">2막 바로 보기 ↓</button>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="scroll-cue" id="scrollCue">↓ 2막으로 넘기기</button>
+      <div class="progress"><div class="progress-bar" id="p1"></div></div>
+    </section>
+
+    <!-- ACT 02: Threads / Spam Bot -->
+    <section class="act" id="act2" data-act="2">
+      <video
+        class="act-video"
+        id="v2"
+        src="assets/video/act2_web.mp4"
+        poster="assets/img/act2_poster.jpg"
+        muted
+        playsinline
+        loop
+        preload="metadata"
+      ></video>
+
+      <div class="hud">
+        <!-- Stage 1: Enemy Tag (0.0s+) -->
+        <div class="target-tag" id="tag2">
+          <div class="target-head"><span class="pulse-dot"></span>ACT 02 · 복붙 스팸 봇</div>
+          <div class="target-sub">THREADS · NOISE TARGET</div>
+        </div>
+
+        <!-- Stage 2: Impact Subtitle (1.6s+) -->
+        <div class="sub-wrap">
+          <div class="timed-line" id="sub2">
+            <div class="sub-line">복붙 홍보는,<br>읽히지 않습니다.</div>
+            <div class="sub-desc">스레드에서 살아남는 건, 사람이 읽고 반응하는 진짜 대화뿐입니다.</div>
+          </div>
+          <div class="hud-controls">
+            <button type="button" class="mini-btn" id="replay2">↺ 2막 처음부터</button>
+            <button type="button" class="mini-btn" id="back1">↑ 1막</button>
+            <span class="draft-note">※ 현재 2막은 480p 초안(워터마크 포함 · 확정 시 1080p 교체)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress"><div class="progress-bar" id="p2"></div></div>
+    </section>
+
+    <!-- ACT 03–05: Upcoming Stills -->
+    <section class="act roadmap" id="act3" data-act="3">
+      <div class="roadmap-inner">
+        <div class="roadmap-eyebrow">NEXT · 대기 중인 스틸 (영상 생성 전)</div>
+        <h2 class="roadmap-title">2막 느낌이 괜찮으면, 아래 3막만 바로 뽑습니다.</h2>
+        <p class="roadmap-sub">
+          모든 태그와 자막은 HTML/CSS 레이어라 영상은 그대로 두고 문구·상품명만 언제든 수정할 수 있습니다.<br>
+          지금 남은 클링 잔액 520cr 기준, 3~5막 480p 초안 3개는 +30cr로 끝납니다.
+        </p>
+
+        <div class="cards">
+          <article class="card">
+            <img src="assets/img/act3_algo_vs.png" alt="ACT 03 노출 0 알고리즘 보스 스틸" loading="lazy">
+            <div class="card-body">
+              <div class="card-tag">ACT 03 · 노출 0 알고리즘 (인스타)</div>
+              <div class="card-copy">"멈춘 노출을, 직접 뚫습니다."</div>
+              <div class="card-meta">480p 초안 예상 +10cr · 생성 대기</div>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="assets/img/act4_fake_vs.png" alt="ACT 04 공장형 가짜 후기 드론 스틸" loading="lazy">
+            <div class="card-body">
+              <div class="card-tag">ACT 04 · 공장형 가짜 후기 (네이버 카페)</div>
+              <div class="card-copy">"가짜 대신, 진짜 대화가 남습니다."</div>
+              <div class="card-meta">480p 초안 예상 +10cr · 생성 대기</div>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="assets/img/act5_finale.png" alt="ACT 05 피날레 스틸" loading="lazy">
+            <div class="card-body">
+              <div class="card-tag">ACT 05 · FINALE (엔딩)</div>
+              <div class="card-copy">"성과로 증명하는, 강한 사람들."</div>
+              <div class="card-meta">480p 초안 예상 +10cr · 생성 대기</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<script>
+(() => {
+  const scroller = document.getElementById('scroller');
+  const v1 = document.getElementById('v1');
+  const v2 = document.getElementById('v2');
+  const p1 = document.getElementById('p1');
+  const p2 = document.getElementById('p2');
+  const tag2 = document.getElementById('tag2');
+  const sub2 = document.getElementById('sub2');
+  const autoBtn = document.getElementById('autoBtn');
+  const dots = [...document.querySelectorAll('.dot')];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let autoAdvance = !reducedMotion;
+
+  function goTo(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+  }
+
+  function setActiveDot(actNum) {
+    dots.forEach((d, i) => d.classList.toggle('active', i + 1 === actNum));
+  }
+
+  autoBtn.addEventListener('click', () => {
+    autoAdvance = !autoAdvance;
+    autoBtn.classList.toggle('active', autoAdvance);
+    autoBtn.setAttribute('aria-pressed', String(autoAdvance));
+    autoBtn.textContent = autoAdvance ? '자동 이어보기 ON' : '자동 이어보기 OFF';
+  });
+
+  document.getElementById('jumpAct2').addEventListener('click', () => goTo('act2'));
+  document.getElementById('scrollCue').addEventListener('click', () => goTo('act2'));
+  document.getElementById('back1').addEventListener('click', () => goTo('act1'));
+  document.getElementById('replay2').addEventListener('click', () => {
+    v2.currentTime = 0;
+    tag2.classList.add('show');
+    sub2.classList.remove('show');
+    v2.play().catch(() => {});
+  });
+  dots.forEach((d) => d.addEventListener('click', () => goTo(d.dataset.target)));
+
+  // Act 1 progress & optional auto-advance to Act 2
+  v1.addEventListener('timeupdate', () => {
+    if (!v1.duration) return;
+    p1.style.width = `${Math.min(100, (v1.currentTime / v1.duration) * 100)}%`;
+  });
+  v1.addEventListener('ended', () => {
+    if (autoAdvance) {
+      goTo('act2');
+    } else {
+      v1.currentTime = 0;
+      v1.play().catch(() => {});
+    }
+  });
+
+  // Act 2 timed HUD sync
+  function syncAct2Hud() {
+    if (reducedMotion) {
+      tag2.classList.add('show');
+      sub2.classList.add('show');
+      return;
+    }
+    const t = v2.currentTime;
+    const dur = v2.duration || 5.04;
+    p2.style.width = `${Math.min(100, (t / dur) * 100)}%`;
+    // Stage 1: enemy target badge shows right away (0.05s+)
+    tag2.classList.toggle('show', t >= 0.05);
+    // Stage 2: impact punchline appears at clash moment (1.5s ~ end)
+    sub2.classList.toggle('show', t >= 1.5);
+  }
+  v2.addEventListener('timeupdate', syncAct2Hud);
+  v2.addEventListener('seeked', syncAct2Hud);
+
+  // IntersectionObserver for smooth playback & dots
+  const sections = [...document.querySelectorAll('.act')];
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting || entry.intersectionRatio < 0.55) return;
+      const actNum = Number(entry.target.dataset.act);
+      setActiveDot(actNum);
+      if (reducedMotion) return;
+
+      if (actNum === 1) {
+        v2.pause();
+        v1.play().catch(() => {});
+      } else if (actNum === 2) {
+        v1.pause();
+        v2.currentTime = 0;
+        tag2.classList.add('show');
+        sub2.classList.remove('show');
+        v2.play().catch(() => {});
+      } else {
+        v1.pause();
+        v2.pause();
+      }
+    });
+  }, { root: scroller, threshold: [0.55] });
+  sections.forEach((s) => io.observe(s));
+
+  if (reducedMotion) {
+    v1.pause();
+    v2.pause();
+    tag2.classList.add('show');
+    sub2.classList.add('show');
+  }
+})();
+</script>
+</body>
+</html>
